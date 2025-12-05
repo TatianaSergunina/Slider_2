@@ -1,0 +1,244 @@
+/* Сброс стандартных браузерных стилей */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  line-height: 1.5;
+}
+
+h1 {
+  font-size: inherit;
+  font-weight: inherit;
+}
+
+/* Основные стили */
+body {
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  background: beige;
+  min-height: 100vh;
+  padding: 40px 30px;
+}
+
+.container {
+  max-width: 1000px;
+  height: 700px;
+  margin: 10px auto 20px auto;
+  position: relative;
+  background: -webkit-linear-gradient(45deg, rgb(156, 236, 233) 47%, rgb(85, 209, 221) 65%);
+  background: -moz-linear-gradient(45deg, rgb(156, 236, 233) 47%, rgb(85, 209, 221) 65%);
+  background: linear-gradient(45deg, rgb(156, 236, 233) 47%, rgb(85, 209, 221) 65%);
+  border-radius: 5px;
+  border: 1px solid black;
+}
+
+/* Заголовок */
+.section-header {
+  text-align: center;
+  margin-bottom: 30px;
+  margin-top: 30px;
+  color: black;
+}
+
+.section-header h1 {
+  font-size: 3rem;
+  margin-bottom: 15px;
+  text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+  transition: color 0.3s ease;
+}
+
+.section-header p {
+  font-size: 1.2rem;
+  opacity: 0.9;
+  transition: opacity 0.3s ease;
+  color:rgb(22, 22, 22);
+}
+
+.swiper {
+  width: 100%;
+  height: 100%;
+  padding: 0;
+  background-color: rgb(175, 234, 248);
+  border: 1px solid black;
+  border-radius: 5px;
+}
+
+.swiper-slide {
+  background: rgb(175, 234, 248);
+  height: 100%;
+  width: 100%;
+  border-radius: 0;
+  overflow: visible;
+ }
+
+.swiper-slide:hover {
+  transform: translateY(-5px);
+}
+
+.paint-image {
+  width: 100%;
+  height: 100%;
+  background: rgb(175, 234, 248);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 8px;
+  border: 1px solid #c8d4d5;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+  transition: box-shadow 0.3s ease, border-color 0.3s ease;
+  padding: 0px;
+}
+
+.paint-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  transition: transform 0.3s ease;
+  will-change: transform;
+}
+
+.swiper-slide:hover .paint-image {
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.4);
+  border-color: #b5c5c6;
+}
+
+.swiper-slide:hover .paint-image img {
+  transform: scale(1.02);
+}
+
+@supports not (-webkit-line-clamp: 2) {
+  .book-description {
+    max-height: calc(1.4em * 2);
+  }
+}
+
+.swiper-slide:hover .book-description {
+  color: #e0e0e0;
+}
+
+
+.swiper-button-prev:focus-visible,
+.swiper-button-next:focus-visible {
+  outline: 2px solid #B5E916;
+  outline-offset: 2px;
+}
+
+
+.paint-footer {
+  display: flex;
+  justify-content: flex-start;
+  align-items: center;
+  padding-top: 0;
+}
+
+/* Навигация слайдера */
+.swiper-pagination-bullet {
+  background: white;
+  opacity: 0.5;
+  width: 10px;
+  height: 10px;
+  transition: all 0.3s ease;
+}
+
+.swiper-pagination-bullet:hover {
+  opacity: 0.8;
+}
+
+.swiper-button-next,
+.swiper-button-prev {
+  color: white;
+  background: rgba(50, 50, 50, 0.8);
+  width: 45px;
+  height: 45px;
+  border-radius: 50%;
+  transition: all 0.3s ease;
+  opacity: 1 !important;
+}
+
+.swiper-button-prev {
+  left: 3px;
+}
+
+.swiper-button-next {
+  right: 3px;
+}
+
+.swiper-button-next:hover,
+.swiper-button-prev:hover {
+  background: #ED7251;
+  transform: scale(1.15);
+  box-shadow: 0 4px 12px rgba(237, 114, 81, 0.4);
+}
+
+.swiper-button-next:after,
+.swiper-button-prev:after {
+  font-size: 18px;
+  transition: transform 0.3s ease;
+}
+
+.swiper-button-next:hover:after {
+  transform: translateX(2px);
+}
+
+.swiper-button-prev:hover:after {
+  transform: translateX(-2px);
+}
+
+/* Адаптивность */
+@media (max-width: 1024px) {
+  .section-header h1 {
+    font-size: 2.5rem;
+  }
+
+  .swiper {
+    padding: 40px 50px 60px 50px;
+  }
+}
+
+@media (max-width: 768px) {
+  body {
+    padding: 20px 10px;
+  }
+
+  .container {
+    height: 500px;
+    margin: 10px 10px 20px 10px;
+  }
+
+  .section-header h1 {
+    font-size: 2rem;
+  }
+
+  .section-header p {
+    font-size: 1rem;
+  }
+
+
+  .swiper-button-next,
+  .swiper-button-prev {
+    display: none !important;
+  }
+}
+
+@media (max-width: 480px) {
+  .container {
+    height: 400px;
+    margin: 10px 5px 20px 5px;
+  }
+
+  .section-header h1 {
+    font-size: 1.5rem;
+  }
+
+  .section-header p {
+    font-size: 0.9rem;
+  }
+
+  .swiper {
+    padding: 20px 25px 40px 25px;
+  }
+}
